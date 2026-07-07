@@ -1,0 +1,19 @@
+{
+  "name": "03_ai_sdk",
+  "version": "1.0.0",
+  "description": "",
+  "main": "01_openAI_sdk.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.110.0",
+    "@google/genai": "^2.10.0",
+    "dotenv": "^17.4.2",
+    "openai": "^6.45.0"
+  }
+}
