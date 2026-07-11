@@ -1,2 +1,26 @@
-node_modules
+# Dependencies
+node_modules/
+
+# Environment files
 .env
+.env.*
+
+# Build output
+dist/
+build/
+coverage/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Ignore nested Git repositories
+**/.git
+**/.git/
