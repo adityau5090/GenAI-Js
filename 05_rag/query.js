@@ -26,7 +26,7 @@ async function query(userQuery){
     const vectorRetriever = vectorStore.asRetriever({ k: 5 });
     const results = await vectorRetriever.invoke(userQuery);
 
-    const systemPrompt =   `
+    const systemPrompt =`
     You are an expert in answering user query based on the provided context about document. Do not answer anything what is not provided.
 
     Always answer user in short and tell which page number that content is available
