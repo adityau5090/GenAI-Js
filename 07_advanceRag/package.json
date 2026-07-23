@@ -4,7 +4,11 @@
   "type": "module",
   "private": true,
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bcrypt": "^6.0.0",
+    "@types/bun": "latest",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/ms": "^2.1.0",
+    "@types/pg": "^8.20.0"
   },
   "peerDependencies": {
     "typescript": "^5"
@@ -16,9 +20,11 @@
     "@langchain/openai": "^1.5.5",
     "@langchain/qdrant": "^1.0.3",
     "@langchain/textsplitters": "^1.0.1",
+    "@prisma/adapter-pg": "^7.9.0",
     "@qdrant/js-client-rest": "^1.18.0",
     "dotenv": "^17.4.2",
     "pdf-parse": "^2.4.5",
+    "pg": "^8.22.0",
     "redis": "^6.1.0"
   }
 }

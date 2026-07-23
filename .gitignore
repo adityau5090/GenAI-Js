@@ -24,3 +24,4 @@ Thumbs.db
 # Ignore nested Git repositories
 **/.git
 **/.git/
+/generated/prisma

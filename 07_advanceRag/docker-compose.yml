@@ -1,28 +1,76 @@
 services:
-  qdrant:
-    image: qdrant/qdrant
-    ports:
-      - "6333:6333"
-  
-  redis:
-    image: redis/redis-stack:latest
-    container_name: rag-redis
+  postgres:
+    image: postgres:17-alpine
+    container_name: rag-postgres
+
     restart: unless-stopped
 
+    environment:
+      POSTGRES_DB: advance_rag
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
     ports:
-      - "6379:6379"
-      - "8001:8001" # Redis Insight UI
+      - "5432:5432"
 
     volumes:
-      - redis_data:/data
-
-    command: redis-server --appendonly yes
+      - postgres_data:/var/lib/postgresql/data
 
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d advance_rag"]
       interval: 10s
       timeout: 5s
       retries: 5
 
+  redis:
+    image: redis:7.4-alpine
+    container_name: rag-redis
+
+    restart: unless-stopped
+
+    ports:
+      - "6379:6379"
+
+    command: redis-server --appendonly yes
+
+    volumes:
+      - redis_data:/data
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: rag-qdrant
+
+    restart: unless-stopped
+
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: rag-pgadmin
+
+    restart: unless-stopped
+
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+
+    ports:
+      - "5050:80"
+
+    depends_on:
+      - postgres
+
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
 volumes:
+  postgres_data:
   redis_data:
+  qdrant_data:
+  pgadmin_data:
