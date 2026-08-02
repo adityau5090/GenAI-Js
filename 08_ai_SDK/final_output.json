@@ -1,0 +1,4 @@
+{"step": "INITIAL", "text": "The user wants the result of the expression 12 * 7 + 3."}
+{"step": "THINK", "text": "We will multiply 12 by 7 first, then add 3."}
+{"step": "ANALYSIS", "text": "12 * 7 = 84. Adding 3 gives 84 + 3 = 87."}
+{"step": "OUTPUT", "text": "The result is 87."}
