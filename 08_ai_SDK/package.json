@@ -1,6 +1,6 @@
 {
   "name": "daemon-sdk",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "A minimal agent SDK with native tool calling and streaming, OpenAI-compatible (OpenAI, Groq, Gemini)",
   "main": "dist/index.cjs",
   "module": "dist/index.js",
@@ -35,7 +35,8 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/adityau5090/GenAI-Js/08_ai_SDK"
+    "url": "git+https://github.com/adityau5090/GenAI-Js.git",
+    "directory": "08_ai_SDK"
   },
   "engines": {
     "node": ">=18"
