@@ -1,4 +1,4 @@
-# your-agent-sdk-name
+# daemon-sdk
 
 Minimal agent SDK with native tool calling and streaming. Works with OpenAI, Groq, and any OpenAI-compatible endpoint.
 
